@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Email Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            height:100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            width: 450px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            color:white;
+        }
+        h1 { text-align:center; margin-bottom:25px; font-size:28px; }
+        input, textarea {
+            width:100%;
+            border-radius:10px;
+            border:none;
+            padding:12px;
+            margin-bottom:12px;
+            font-size:14px;
+            outline:none;
+        }
+        textarea { height:150px; resize:none; }
+        button {
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            background:#ffffff;
+            color:#764ba2;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+        button:hover { background:#f1f1f1; transform:scale(1.03); }
+        .instructions { font-size:12px; margin-top:10px; opacity:0.8; }
+        .message { text-align:center; margin-bottom:15px; font-weight:bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ AI Email Generator</h1>
+
+        {% if message %}
+            <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <!-- Manager Email -->
+            <input type="email" name="manager_email" placeholder="Manager's Email" required>
+
+            <!-- Manager Name -->
+            <input type="text" name="manager_name" placeholder="Manager's Name (optional)">
+
+            <!-- Your Name -->
+            <input type="text" name="your_name" placeholder="Your Name" required>
+
+            <!-- Leave Dates -->
+            <input type="text" name="leave_dates" placeholder="Leave Dates (e.g., Feb 2–4, 2026)" required>
+
+            <!-- Email Subject -->
+            <input type="text" name="subject" placeholder="Email Subject (optional)">
+
+            <!-- Optional AI Prompt / Details -->
+            <textarea name="user_prompt" placeholder="Additional details or reason for leave (optional)"></textarea>
+
+            <button type="submit">Generate & Send Email 🚀</button>
+        </form>
+
+        <div class="instructions">
+            Fill all required fields. The AI will generate a professional leave email automatically.
+        </div>
+    </div>
+</body>
+</html>
