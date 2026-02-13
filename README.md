@@ -19,16 +19,16 @@ python -m venv venv
 
 Activate the virtual environment:
 
-Windows: venv\Scripts\activate
+**Windows: venv\Scripts\activate**
 
 Mac/Linux: source venv/bin/activate
 
-Install required packages:
+**Install required packages:**
 
 pip install -r requirements.txt
 
 
-Setup environment variables:
+**Setup environment variables**
 
 Rename .env.example to .env
 
@@ -39,7 +39,7 @@ EMAIL_PASS=your_email_password
 GOOGLE_API_KEY=your_gemini_api_key
 
 
-Important: Never share your .env file or commit it to GitHub.
+**Important: Never share your .env file or commit it to GitHub.**
 
 Usage
 
@@ -48,7 +48,7 @@ Run the main script to generate and send an email:
 python main.py
 
 
-Follow the prompts to enter the subject and recipient email.
+**Follow the prompts to enter the subject and recipient email.**
 
 The AI will generate the email content and send it automatically.
 
